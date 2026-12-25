@@ -47,7 +47,7 @@ func _draw() -> void:
     text(660, 561, "FLIGHT DIRECTIVE", Color("ffd07a"), 13)
     if data[3] == 5:
         text(660, 588, "Destroy the six-hit flagship.", WHITE)
-        text(660, 612, "A breach ends your flight.", GREY)
+        text(660, 612, "Dodge the red landing marks.", GREY)
     else:
-        text(660, 588, "Keep drones above the line.", WHITE)
+        text(660, 588, "Dodge the red landing marks.", WHITE)
         text(660, 612, "Catch gold cells for a shield.", GREY)

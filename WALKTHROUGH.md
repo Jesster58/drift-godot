@@ -6,6 +6,24 @@ Open Drift II and press **N** at the title. The game is paused at tick zero. Pre
 
 The image shows tick 66 with automatic shots. The opening experiment uses just one shot. The tests reproduce the same hit and pickup without a window.
 
+## Squadron flight and return fire
+
+Each wave has three five-ship squads. Leaders enter at ticks 0, 48 and 96. The next four fighters follow three ticks apart. They sweep in from alternating edges, bank across the upper field and peel off toward individual lanes. Once assembled, the rows sway together. Flying past a coordinate never costs hull.
+
+The first volley launches at tick 40. The lead shooter records your current lane. The projectile moves one row every two ticks and follows a straight path to that lane, even after you move. Look for the red warning below your ship. Steering one lane away is enough for a single aimed shot. From wave three, a second surviving fighter also fires straight down its own lane.
+
+| Wave | Ticks between volleys | Seconds | Maximum shots per volley |
+|---|---:|---:|---:|
+| 1 | 32 | 1.6 | 1 |
+| 2 | 28 | 1.4 | 1 |
+| 3 | 24 | 1.2 | 2 |
+| 4 | 20 | 1.0 | 2 |
+| 5 | 16 | 0.8 | 2 |
+
+Only a missile landing in the ship's lane can hurt you. A hit consumes the shield first, otherwise one hull point. Twelve ticks of protection prevent simultaneous hits from draining multiple lives. A charged shield doubles outgoing damage. The last squad of wave five escorts a six-hit flagship.
+
+**Watch a dodge.** Start with N, press Space once and advance with N to tick 54. You have 35 points and a shield. Move left once, then press N thirteen times. At tick 68 the missile lands in your old lane and the shield stays on. Repeat the sequence without moving to see the shield absorb the hit.
+
 ## Read these lessons in order
 
 1. [Find your way around the scene](docs/01-scene.md). See the relationship between a node, a script, a material and a scene.
@@ -28,7 +46,7 @@ InputEventKey (Space)
     Console.accept → draw score, hull, shield and best
 ```
 
-Blood runs at pack creation. It has already chosen the center drone’s lane and salvage flag before you fire. That timing is important. Crossing the native boundary once for each pattern decision keeps the per-frame rendering path independent of formation generation.
+Blood chooses each fighter’s home lane and salvage flag as it enters. The middle fighter joins six ticks after launch. That timing is important. Crossing the native boundary once for each pattern decision keeps the per-frame rendering path independent of formation generation.
 
 ## Three ways to follow the implementation
 

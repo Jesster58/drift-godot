@@ -106,15 +106,26 @@ func _draw() -> void:
                 draw_arc(p, 12, 0, TAU, 4, GOLD, 2)
                 draw_rect(Rect2(p - Vector2(5, 1), Vector2(10, 2)), GOLD)
                 draw_rect(Rect2(p - Vector2(1, 5), Vector2(2, 10)), GOLD)
+            5:
+                # A coral chevron marks the projectile. Its landing lane stays fixed.
+                var landing := 56 + data[i + 3] * 32
+                draw_rect(Rect2(landing - 13, 583, 26, 6), PINK)
+                draw_line(Vector2(landing - 6, 595), Vector2(landing, 601), PINK, 3)
+                draw_line(Vector2(landing + 6, 595), Vector2(landing, 601), PINK, 3)
+                draw_line(p + Vector2(-5, -6), p + Vector2(0, 5), PINK, 4)
+                draw_line(p + Vector2(5, -6), p + Vector2(0, 5), PINK, 4)
+                draw_rect(Rect2(p.x - 2, p.y - 5, 4, 6), ICE)
             3:
                 for j in 8:
                     var offset := Vector2.RIGHT.rotated(j * TAU / 8) * (6 - hp) * 4
                     draw_rect(Rect2((p + offset).floor(), Vector2.ONE * hp), GOLD if j % 2 else PINK)
+    if data[9] > 0:
+        draw_arc(Vector2(56 + data[0] * 32, 556), 19 + data[9] / 2.0, 0, TAU, 24, GOLD, 2)
     _ship(Vector2(56 + data[0] * 32, 556), 2, data[5] == 1)
     if Engine.is_editor_hint() or game.mode == game.Mode.PAUSE:
         _text("PAUSED    /    TICK %03d      •      N STEP      •      P RESUME" % data[4], 35, 15, MINT)
     elif game.mode == game.Mode.PLAY:
-        _text("WAVE  %02d     /     PACK  %02d" % [data[3], data[7]], 35, 14, ICE)
+        _text("WAVE  %02d     /     SQUAD  %02d" % [data[3], data[7]], 35, 14, ICE)
     else:
         draw_rect(Rect2(0, 206, 624, 214), Color("080c21ef"))
         var won: bool = game.mode == game.Mode.WON

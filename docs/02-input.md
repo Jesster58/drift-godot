@@ -10,7 +10,7 @@ Open [patrol.gd](../godot/scripts/patrol.gd). GDScript uses indentation to group
 4. In pause mode, a movement or fire key directly advances the flight once. N advances without movement. F toggles continuous fire, including on manual ticks.
 5. `advance` asks Rust to step, then `refresh` emits the new snapshot. The two receivers schedule their own redraws.
 
-A long stall contributes at most three ticks. That lets the simulation recover from brief scheduling delays without making the player absorb a long series of unseen breaches. Losing application focus pauses the game.
+A long stall contributes at most three ticks. That lets the simulation recover from brief scheduling delays without making the player absorb a long series of unseen hits. Losing application focus pauses the game.
 
 The high score uses a Godot ConfigFile at `user://flight.cfg`. A normal flight saves when it pauses, finishes or exits. Test scenes set `persist = false` before entering the tree, keeping their scores separate.
 

@@ -8,7 +8,7 @@ func run() -> void:
     scene.persist = false
     root.add_child(scene)
     tap(scene, KEY_N)
-    if scene.data.size() != 30 or scene.data[0] != 8:
+    if scene.data.size() != 14 or scene.data[0] != 8:
         return fail("Opening formation")
     tap(scene, KEY_SPACE)
     for i in 13:
@@ -19,9 +19,19 @@ func run() -> void:
         tap(scene, KEY_N)
     if scene.data[2] != 35 or scene.data[5] != 1:
         return fail("Cell pickup")
+    var locked := false
+    for i in range(10, scene.data.size(), 4):
+        if scene.data[i] == 5 and scene.data[i + 3] == 8:
+            locked = true
+    if not locked:
+        return fail("Missing aimed shot")
     tap(scene, KEY_LEFT)
     if scene.data[0] != 7 or scene.mode != scene.Mode.PAUSE:
         return fail("Left step")
+    for i in 13:
+        tap(scene, KEY_N)
+    if scene.data[1] != 3 or scene.data[5] != 1:
+        return fail("Dodging the first volley")
     tap(scene, KEY_R)
     if scene.mode != scene.Mode.PLAY or scene.data[2] != 0:
         return fail("Restart")

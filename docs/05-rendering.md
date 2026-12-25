@@ -6,10 +6,10 @@ Read [snapshot](../rust/src/lib.rs) next to [field.gd](../godot/scripts/field.gd
 |---|---|
 | 0, 1, 2 | Player lane, hull, score |
 | 3, 4, 5 | Wave, tick within wave, shield flag |
-| 6, 7, 8, 9 | Victory flag, packs spawned, cooldown, schema version |
+| 6, 7, 8, 9 | Victory flag, packs spawned, cooldown, remaining protection ticks |
 | 10 onward | Groups of four integers for active objects |
 
-Each object is **kind, lane, row, strength**. Kinds 0–4 mean drone, bolt, salvage, burst and flagship. The opening snapshot has 30 integers, ten for the header and twenty for the five drones. The largest snapshot holds 206 integers. Rust fills a stack buffer and copies the used prefix to a Godot packed array once per update.
+Each object is **kind, lane, row, strength**. Kinds 0–4 mean drone, bolt, salvage, burst and flagship. Kind 5 is a hostile missile. Its fourth field contains the locked landing lane, used to draw the warning marker. The opening snapshot has 14 integers, ten for the header and four for the squad leader. The buffer holds up to 230 integers. Rust fills a stack buffer and copies the used prefix to a Godot packed array once per update.
 
 The center ship is drawn at x = 56 + 8 × 32 = 312 and y = 76 + 15 × 32 = 556. The same coordinates place bolts directly above it. The left field is 624 pixels wide. The [console](../godot/scripts/console.gd) begins at x = 624.
 

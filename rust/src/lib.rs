@@ -21,7 +21,7 @@ impl DriftFlight {
     #[func]
     fn snapshot(&self) -> PackedInt32Array {
         let f = &self.flight;
-        let mut data = [0i32; 10 + 49 * 4];
+        let mut data = [0i32; 10 + (49 + 6) * 4];
         data[..10].copy_from_slice(&[
             f.x,
             f.lives,
@@ -32,7 +32,7 @@ impl DriftFlight {
             f.won.into(),
             f.packs as i32,
             f.cooldown as i32,
-            1,
+            f.grace as i32,
         ]);
         let mut end = 10;
         for (kind, pool) in [
@@ -50,6 +50,10 @@ impl DriftFlight {
                 data[end..end + 4].copy_from_slice(&[kind, b.x, b.y, b.hp]);
                 end += 4;
             }
+        }
+        for b in f.missiles.iter().filter(|b| b.active) {
+            data[end..end + 4].copy_from_slice(&[5, b.x, b.y, b.target]);
+            end += 4;
         }
         PackedInt32Array::from(&data[..end])
     }

@@ -19,7 +19,7 @@ Open **Drift II** in the desktop launcher. For the editor, open **Drift II Edito
 | Restart while paused or after a flight | R | Back |
 | Quit | Q | Window close |
 
-Protect the line through five waves. A drone costs one hull point anywhere along the bottom. Every third slot in the drop pattern yields a gold cell. Catch it for 25 points, protection against one breach and double damage until that shield breaks. The last pack escorts a six-hit flagship. Let it pass and the flight ends immediately. Your best score persists in Godot's local user data.
+Clear five waves of incoming squads. Dodge the coral shots by steering off the marked lanes. Every third slot in the drop pattern yields a gold cell. Catch it for 25 points, protection against one hit and double damage until that shield breaks. The last pack escorts a six-hit flagship. Later waves add crossfire. Your best score persists in Godot's local user data.
 
 ## Start with the walkthrough
 

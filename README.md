@@ -6,6 +6,8 @@ A playable 2D shooter and a worked example of Godot, Rust and Blood sharing a si
 
 ![Drift II title screen](docs/title.png)
 
+**[Download the Linux x86-64 release](https://github.com/Jesster58/drift-godot/releases/latest)** · [Contributing](CONTRIBUTING.md)
+
 ## Play immediately
 
 With the [build tools](#build-from-the-project-root) installed, run

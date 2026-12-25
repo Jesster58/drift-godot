@@ -220,3 +220,35 @@ mod tests {
         assert_eq!(f.x, 16);
     }
 }
+
+#[cfg(test)]
+mod boss_tests {
+    use super::*;
+    #[test]
+    fn flagship_ignores_shields_on_breach() {
+        let mut f = Flight {
+            wave: 5,
+            tick: 5,
+            shield: true,
+            ..Default::default()
+        };
+        f.drones[12] = Body::new(7, 14, 6);
+        f.step(0, false);
+        assert_eq!(f.lives, 0);
+    }
+
+    #[test]
+    fn shield_doubles_damage_on_the_real_final_pack() {
+        let mut f = Flight {
+            wave: 5,
+            packs: 2,
+            shield: true,
+            ..Default::default()
+        };
+        f.spawn();
+        assert_eq!(f.drones[12].hp, 6);
+        f.shots[0] = Body::new(f.drones[12].x, 1, 1);
+        f.step(0, false);
+        assert_eq!(f.drones[12].hp, 4);
+    }
+}

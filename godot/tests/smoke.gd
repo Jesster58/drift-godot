@@ -7,18 +7,28 @@ func run() -> void:
     var scene = load("res://scenes/patrol.tscn").instantiate()
     scene.persist = false
     root.add_child(scene)
-    scene.start(true)
+    tap(scene, KEY_N)
     if scene.data.size() != 30 or scene.data[0] != 8:
         return fail("Opening formation")
-    scene.advance(0, true)
+    tap(scene, KEY_SPACE)
     for i in 13:
-        scene.advance(0, false)
+        tap(scene, KEY_N)
     if scene.data[2] != 10 or scene.data[4] != 14:
         return fail("First hit")
     for i in 40:
-        scene.advance(0, false)
+        tap(scene, KEY_N)
     if scene.data[2] != 35 or scene.data[5] != 1:
         return fail("Cell pickup")
+    tap(scene, KEY_LEFT)
+    if scene.data[0] != 7 or scene.mode != scene.Mode.PAUSE:
+        return fail("Left step")
+    tap(scene, KEY_R)
+    if scene.mode != scene.Mode.PLAY or scene.data[2] != 0:
+        return fail("Restart")
+    tap(scene, KEY_F)
+    scene._physics_process(0.05)
+    if scene.data[8] != 4:
+        return fail("Auto fire")
     print("PASS: scene, native formation, tick 14 hit, tick 54 shield")
     scene.free()
     quit()
@@ -26,3 +36,9 @@ func run() -> void:
 func fail(reason: String) -> void:
     push_error(reason)
     quit(1)
+
+func tap(scene: Node, key: Key) -> void:
+    var event := InputEventKey.new()
+    event.keycode = key
+    event.pressed = true
+    scene._unhandled_input(event)

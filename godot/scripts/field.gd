@@ -1,4 +1,11 @@
+@tool
 extends Node2D
+
+# Select Field in the editor to experiment with the sky density.
+@export_range(0, 300) var star_count := 112:
+    set(value):
+        star_count = value
+        queue_redraw()
 
 const MINT := Color("67f8d4")
 const ICE := Color("e7f3ff")
@@ -36,7 +43,7 @@ func accept(next: PackedInt32Array) -> void:
     queue_redraw()
 
 func _process(delta: float) -> void:
-    if game.mode == game.Mode.PAUSE:
+    if Engine.is_editor_hint() or game.mode == game.Mode.PAUSE:
         return
     clock += delta
     shake = maxf(0.0, shake - delta)
@@ -70,12 +77,12 @@ func _title() -> void:
     _text("N   •   Explore one tick at a time", 522, 16, ICE)
 
 func _draw() -> void:
-    if data.is_empty():
+    if data.is_empty() and not Engine.is_editor_hint():
         return
-    for i in 112:
+    for i in star_count:
         var p := Vector2((i * 173 + i * i * 19) % 614 + 5, fmod(i * 89 + clock * (9 + 9 * (i % 3)), 630) + 5)
         draw_rect(Rect2(p.floor(), Vector2.ONE * (1 + i % 2)), Color(0.68, 0.81, 1, 0.18 + (i % 6) * 0.09))
-    if game.mode == game.Mode.TITLE:
+    if Engine.is_editor_hint() or game.mode == game.Mode.TITLE:
         _title()
         return
     # Absolute coordinates make the same snapshot render identically in step mode.
@@ -104,7 +111,7 @@ func _draw() -> void:
                     var offset := Vector2.RIGHT.rotated(j * TAU / 8) * (6 - hp) * 4
                     draw_rect(Rect2((p + offset).floor(), Vector2.ONE * hp), GOLD if j % 2 else PINK)
     _ship(Vector2(56 + data[0] * 32, 556), 2, data[5] == 1)
-    if game.mode == game.Mode.PAUSE:
+    if Engine.is_editor_hint() or game.mode == game.Mode.PAUSE:
         _text("PAUSED    /    TICK %03d      •      N STEP      •      P RESUME" % data[4], 35, 15, MINT)
     elif game.mode == game.Mode.PLAY:
         _text("WAVE  %02d     /     PACK  %02d" % [data[3], data[7]], 35, 14, ICE)

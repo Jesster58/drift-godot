@@ -13,6 +13,7 @@ var best := 0
 var pending_dir := 0
 var pending_shot := false
 var record := ConfigFile.new()
+var persist := true
 
 func _ready() -> void:
     _bind("left_lane", [KEY_A, KEY_LEFT], JOY_BUTTON_DPAD_LEFT)
@@ -23,7 +24,7 @@ func _ready() -> void:
     _bind("pause_game", [KEY_P, KEY_ESCAPE], JOY_BUTTON_Y)
     _bind("step_game", [KEY_N], JOY_BUTTON_RIGHT_SHOULDER)
     _bind("restart", [KEY_R], JOY_BUTTON_BACK)
-    if record.load("user://flight.cfg") == OK:
+    if persist and record.load("user://flight.cfg") == OK:
         best = int(record.get_value("flight", "best", 0))
     frame_changed.connect($Field.accept)
     frame_changed.connect($Console.accept)
@@ -127,7 +128,7 @@ func _exit_tree() -> void:
 
 func save_record() -> void:
     # OS close can bypass Q. Save a new record even in the middle of a flight.
-    if best > int(record.get_value("flight", "best", 0)):
+    if persist and best > int(record.get_value("flight", "best", 0)):
         record.set_value("flight", "best", best)
         if record.save("user://flight.cfg") != OK:
             push_warning("Could not save the personal best")

@@ -5,6 +5,7 @@ func _initialize() -> void:
 
 func run() -> void:
     var scene = load("res://scenes/patrol.tscn").instantiate()
+    scene.persist = false
     root.add_child(scene)
     await RenderingServer.frame_post_draw
     root.get_texture().get_image().save_png("res://../docs/title.png")
@@ -13,5 +14,4 @@ func run() -> void:
         scene.advance(0, true)
     await RenderingServer.frame_post_draw
     root.get_texture().get_image().save_png("res://../docs/flight.png")
-    scene.best = 0
     quit()

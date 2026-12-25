@@ -5,7 +5,7 @@ func _initialize() -> void:
 
 func run() -> void:
     var scene = load("res://scenes/patrol.tscn").instantiate()
-    scene.best = 0
+    scene.persist = false
     root.add_child(scene)
     scene.start(true)
     if scene.data.size() != 30 or scene.data[0] != 8:
@@ -20,7 +20,6 @@ func run() -> void:
     if scene.data[2] != 35 or scene.data[5] != 1:
         return fail("Cell pickup")
     print("PASS: scene, native formation, tick 14 hit, tick 54 shield")
-    scene.best = 0
     scene.free()
     quit()
 

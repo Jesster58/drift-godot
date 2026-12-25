@@ -53,3 +53,7 @@ This project targets Linux x86-64. The tested setup uses Godot 4.8 standard, its
 On a fresh checkout, run `make test` first. It creates the missing native libraries and preloads the extension before the first editor scan. Restart the open editor after a native rebuild. The in-memory extension stays loaded until that process exits. GDScript edits can normally be reloaded directly.
 
 Optionally register this folder as a T3 project for editor tools and launch actions. Zed also has four [tasks](.zed/tasks.json). See [AI workflow](docs/06-editor.md) for the local MCP bridge.
+
+## License
+
+The original code and game assets are available under the [MIT License](LICENSE). Third-party components retain their own licenses. See the notices folder in each Linux download.

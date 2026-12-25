@@ -56,10 +56,8 @@ func change_mode(next: int) -> void:
     accumulator = 0.0
     pending_dir = 0
     pending_shot = false
-    if mode != Mode.PLAY and best > int(record.get_value("flight", "best", 0)):
-        record.set_value("flight", "best", best)
-        if record.save("user://flight.cfg") != OK:
-            push_warning("Unable to save local flight record")
+    if mode != Mode.PLAY:
+        save_record()
     queue_redraw()
     $Field.queue_redraw()
     $Console.queue_redraw()
@@ -69,6 +67,10 @@ func _notification(what: int) -> void:
         change_mode(Mode.PAUSE)
 
 func _unhandled_input(event: InputEvent) -> void:
+    if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+        if mode == Mode.TITLE and Rect2(184, 442, 256, 48).has_point(event.position):
+            start()
+        return
     if event.is_echo() or not event.is_pressed():
         return
     if event is InputEventKey and event.keycode == KEY_Q:
@@ -119,3 +121,13 @@ func advance(direction: int, fire: bool) -> void:
         change_mode(Mode.LOST)
     elif data[6] == 1:
         change_mode(Mode.WON)
+
+func _exit_tree() -> void:
+    save_record()
+
+func save_record() -> void:
+    # OS close can bypass Q. Save a new record even in the middle of a flight.
+    if best > int(record.get_value("flight", "best", 0)):
+        record.set_value("flight", "best", best)
+        if record.save("user://flight.cfg") != OK:
+            push_warning("Could not save the personal best")

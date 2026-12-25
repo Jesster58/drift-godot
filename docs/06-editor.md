@@ -1,10 +1,10 @@
 # 06 · Working with Zed, Godot and T3 Code
 
-Open the **Drift II** project in T3 and **Drift II Editor** in the desktop launcher. The T3 project contains four actions for running the game, testing, exporting and opening Godot. The original scratch chat is separate. Open a thread in the registered project to use its MCP tools.
+Open the repository in T3 and run `make editor`. The included editor bridge is optional. Register the MCP server as described below to use it from a project thread.
 
 ## Two connections do different jobs
 
-Godot 4.8 uses Zed as its external script editor on this account. The Zed GDScript extension uses the local nc executable to connect to Godot's language server on 127.0.0.1 port 6005. Keep the editor open for completions. If Zed opens first, use its command palette to restart the language server after launching Godot. Rust uses rust-analyzer. The Blood code is built and checked through the CLI and the Make tasks.
+You can configure Zed as the external script editor in Godot 4.8. The Zed GDScript extension uses the local nc executable to connect to Godot's language server on 127.0.0.1 port 6005. Keep the editor open for completions. If Zed opens first, use its command palette to restart the language server after launching Godot. Rust uses rust-analyzer. The Blood code is built and checked through the CLI and the Make tasks.
 
 Drift Link is a small MCP server for this project. T3 starts [editor_link.py](../tools/editor_link.py) over standard input and output in a dedicated Python environment. The [Godot plugin](../godot/addons/drift_link/link.gd) checks a local mailbox inside the ignored .godot folder five times per second. It skips headless runs, discards stale messages, and accepts four named operations in the open Patrol scene. It opens no network listener.
 
@@ -19,7 +19,7 @@ Source changes go through ordinary project files. The bridge does not execute su
 
 ## Reproduce the connection
 
-The Python environment and T3 registration live outside Git. From the project root on this machine, with Patrol open, run
+The Python environment and T3 registration live outside Git. After setup, from the project root, with Patrol open, run
 
 ```sh
 ~/.local/share/drift-link/venv/bin/python tools/check_link.py inspect_scene

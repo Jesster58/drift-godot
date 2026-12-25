@@ -6,3 +6,6 @@ godot/bin/*.so.*
 dist/
 *.log
 __pycache__/
+
+/AGENTS.md
+/.zed/settings.json

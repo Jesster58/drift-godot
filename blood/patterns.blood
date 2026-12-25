@@ -1,0 +1,25 @@
+namespace patterns
+
+// One pack of five spans fifteen lanes. Shift intact packs inside 17 lanes.
+// The public C boundary accepts integers only. Zero is reserved for an error.
+@export("drift_lane")
+pub fn lane(wave: u32, pack: u32, slot: u32) -> u32 {
+    if wave < 1 || wave > 5 || pack > 2 || slot > 4 { return 0 }
+    1 + slot * 3 + (wave + pack * 2) % 3
+}
+
+// Armor and salvage are independent properties packed into the low two bits.
+@export("drift_traits")
+pub fn traits(wave: u32, pack: u32, slot: u32) -> u32 {
+    if lane(wave, pack, slot) == 0 { return 0 }
+    let armor: u32 = if wave >= 3 && (slot + pack) % 3 == 0 { 1 } else { 0 }
+    let salvage: u32 = if (slot + wave) % 3 == 0 { 2 } else { 0 }
+    armor + salvage
+}
+
+test "the opening shot and collectible match terminal Drift" {
+    assert lane(1, 0, 2) == 8
+    assert traits(1, 0, 2) == 2
+    assert lane(5, 2, 4) <= 15
+    assert lane(1, 3, 0) == 0
+}

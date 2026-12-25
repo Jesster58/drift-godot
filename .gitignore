@@ -1,0 +1,8 @@
+rust/target/
+blood/.blood/
+godot/.godot/
+godot/bin/*.so
+godot/bin/*.so.*
+dist/
+*.log
+__pycache__/

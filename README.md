@@ -1,5 +1,7 @@
 # Drift II · Salvage Patrol
 
+[![CI](https://github.com/Jesster58/drift-godot/actions/workflows/ci.yml/badge.svg)](https://github.com/Jesster58/drift-godot/actions/workflows/ci.yml)
+
 A playable 2D shooter and a worked example of Godot, Rust and Blood sharing a single game. Play the original [terminal version of Drift](https://github.com/Jesster58/drift).
 
 ![Drift II title screen](docs/title.png)
